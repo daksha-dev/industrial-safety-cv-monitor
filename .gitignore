@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads/outputs (keep dirs, ignore contents)
+app/static/uploads/*
+app/static/outputs/*
+!app/static/uploads/.gitkeep
+!app/static/outputs/.gitkeep
+
+# Model weights (downloaded at runtime)
+*.pt
+
+# Environment
+.env
+.env.local
+
+# Docker
+.docker/
+
+# CommandCode workspace metadata
+.commandcode/

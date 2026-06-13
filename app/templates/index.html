@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial Safety CV Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-icon">&#9888;</span>
+        <h1>Industrial Safety CV Monitor</h1>
+      </div>
+      <p class="subtitle">AI-powered worksite safety violation detection</p>
+    </header>
+
+    <main class="main">
+      <!-- Upload Section -->
+      <section class="card upload-section">
+        <h2>Upload Worksite Image</h2>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <span class="upload-icon">&#128247;</span>
+            <p>Drag & drop an image or <strong>browse</strong></p>
+            <p class="upload-hint">JPEG, PNG, or WebP</p>
+          </div>
+          <img id="previewImage" class="preview-image" alt="Preview" style="display:none">
+        </div>
+        <button id="analyzeBtn" class="btn btn-primary" disabled>
+          <span class="btn-text">Analyze for Safety Violations</span>
+          <span class="btn-spinner" style="display:none"></span>
+        </button>
+        <p id="errorMsg" class="error-msg"></p>
+      </section>
+
+      <!-- Loading State -->
+      <section class="card loading-section" id="loadingSection" style="display:none">
+        <div class="loading-spinner"></div>
+        <p>Running detection...</p>
+      </section>
+
+      <!-- Results Section -->
+      <section id="resultsSection" style="display:none">
+        <!-- Image Comparison -->
+        <div class="card image-compare">
+          <h2>Detection Results</h2>
+          <div class="image-grid">
+            <div class="image-box">
+              <h3>Original</h3>
+              <img id="originalImg" alt="Original" class="result-image">
+            </div>
+            <div class="image-box">
+              <h3>Annotated</h3>
+              <img id="annotatedImg" alt="Annotated" class="result-image">
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-row" id="summaryRow"></div>
+
+        <!-- Violation Alerts -->
+        <div class="card">
+          <h2>Violation Alerts</h2>
+          <div id="alertsList" class="alerts-list">
+            <p class="muted">No violations detected.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Alerts -->
+      <section class="card" id="recentAlertsSection">
+        <h2>Recent Alerts</h2>
+        <div id="recentAlertsList" class="alerts-list">
+          <p class="muted">No recent alerts.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Industrial Safety CV Monitor &mdash; Demo v1.0.0</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

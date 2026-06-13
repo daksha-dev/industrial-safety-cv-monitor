@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  safety-monitor:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app/static/uploads:/app/app/static/uploads
+      - ./app/static/outputs:/app/app/static/outputs
+    restart: unless-stopped
